@@ -50,6 +50,20 @@ Use the virtual environment interpreter above if Python on PATH differs. Dry-run
 
 The Python 3.12 CLI uses Requests, python-dotenv, Pydantic, google-genai, Ruff, Bandit, AST, pytest, defusedxml and pytest-cov. Static checks compare selected base and head files. A new exact diagnostic contributes 40 points, code 20, reliable added line 10, completed tests 10 and model confidence up to 10. A score of 75 alone cannot promote a claim. Verification also requires confidence at least 0.65, successful analyzers, passing tests and the exact diagnostic template. A human must check broader claims and possible regressions. Scores are heuristics.
 
+## Evaluation results
+
+In a pilot across **20 GitHub pull requests**, Gemini generated **11 suggestions**. The developer reviewed the evidence with AI assistance and approved all 11 labels. Of those suggestions, **7 were correct (63.64%)**, **2 were incorrect (18.18%)** and **2 were inconclusive (18.18%)**. None were labeled hallucinated.
+
+|Sample|PRs|Suggestions|Correct|Incorrect or hallucinated|Inconclusive|
+|---|---:|---:|---:|---:|---:|
+|Public Requests PRs (v0.1.0)|12|4|1|2|1|
+|Controlled demos (v0.1.1)|8|7|6|0|1|
+|**Combined**|20|11|7|2|2|
+
+Both inline comments were judged correct. The validator also rejected two correct suggestions. With only two posted comments and different versions across samples, this pilot cannot establish general accuracy. Acceptance here means the developer judged a finding correct, regardless of whether anyone applied the suggested fix.
+
+[Final evaluation report](docs/evaluation-results.md) ? [Evaluation method](docs/evaluation.md)
+
 ## Live GitHub Actions demo
 
 [Main CI](https://github.com/aks171105/ReviewBot/actions/runs/52357359093) passed on a standard Linux runner. The following eight controlled PRs used Gemini, Ruff, Bandit, AST checks and a fixed pytest suite. These are seeded examples, separate from the external pilot. The links point to the first trusted run per PR.
@@ -65,11 +79,7 @@ The Python 3.12 CLI uses Requests, python-dotenv, Pydantic, google-genai, Ruff, 
 |[#7 Resource handling](https://github.com/aks171105/ReviewBot/pull/7)|4 passed|[Verified inline](https://github.com/aks171105/ReviewBot/actions/runs/52358005622)|
 |[#8 Clean refactor](https://github.com/aks171105/ReviewBot/pull/8)|4 passed|[No suggestions](https://github.com/aks171105/ReviewBot/actions/runs/52358075805)|
 
-Inspect the [unused import](https://github.com/aks171105/ReviewBot/pull/1#discussion_r5077348642) and [resource handling](https://github.com/aks171105/ReviewBot/pull/7#discussion_r5077365927) inline comments. A second trusted run on #1 left one review and one inline comment. Separate CI checks intentionally flag the defects on #1?#4. Do not merge these branches.
-
-## External evaluation
-
-ReviewBot 0.1.0 generated four suggestions across 12 live Gemini dry runs on public psf/requests PRs. Nine additional candidates were excluded before generation. With AI-assisted evidence summaries, the developer judged one correct (25%), two incorrect (50%), zero hallucinated and one inconclusive (25%). The original validator rejected all four, including one genuine issue. Verified precision is undefined. Version 0.1.1 routes matching multiline evidence to human review when other checks allow. These results predate that change. No external tests ran or comments were posted. See [evaluation](docs/evaluation.md).
+Inspect the [unused import](https://github.com/aks171105/ReviewBot/pull/1#discussion_r5077348642) and [resource handling](https://github.com/aks171105/ReviewBot/pull/7#discussion_r5077365927) inline comments. A second trusted run on #1 left one review and one inline comment. Separate CI checks intentionally flag the defects on #1 through #4. Do not merge these branches.
 
 Start with [Windows setup, free tier, Actions and troubleshooting](docs/setup.md). Read [security](docs/security.md) before enabling reviews. See [architecture](docs/architecture.md), [limitations](docs/limitations.md), [learning guide](docs/learning-guide.md), [demo cases](demo/README.md), [audit](PROJECT_AUDIT.md) and [verification ledger](DEVELOPMENT_STATUS.md).
 

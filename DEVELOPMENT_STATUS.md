@@ -40,4 +40,8 @@ User demonstrated live Gemini connectivity. Twelve externally sourced dry-run re
 
 ## Live verification update
 
-Owner-approved public deployment to aks171105/ReviewBot. Main CI, read-only analysis and trusted publication ran on GitHub-hosted Linux. All eight initial review reports matched the PR head, recorded live Gemini output and had a corresponding COMMENT review from github-actions[bot]. Two inline comments, four human-review suggestions, one rejection and one clean PR. Repeating the trusted run on #1 preserved a single review and inline comment. See README for links. Controlled human labels remain pending. The clean refactor exposed a brittle integration test that mutated a literal threshold. The test now supplies a self-contained failing version.
+Owner-approved public deployment to aks171105/ReviewBot. Main CI, read-only analysis and trusted publication ran on GitHub-hosted Linux. All eight initial review reports matched the PR head, recorded live Gemini output and had a corresponding COMMENT review from github-actions[bot]. Two inline comments, four human-review suggestions, one rejection and one clean PR. Repeating the trusted run on #1 preserved a single review and inline comment. See README for links. The final evaluation below records the subsequent label approvals. The clean refactor exposed a brittle integration test that mutated a literal threshold. The test now supplies a self-contained failing version.
+
+## Final pilot evaluation
+
+The developer approved the seven controlled judgments after AI-assisted review. All 11 suggestions from 20 live PR reviews now have approved labels. The [final report](docs/evaluation-results.md) separates the two versions and samples. The local combined export is reproducible with `python -m evaluation.evaluate --root reports/combined`. This completes the pilot. Automatic Gemini reviews and posting remain disabled after the trial.
