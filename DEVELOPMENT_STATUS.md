@@ -37,3 +37,7 @@ Statuses progress through Not started, Implemented, Unit tested, Integration tes
 ## External pilot update (supersedes earlier live status)
 
 User demonstrated live Gemini connectivity. Twelve externally sourced dry-run reviews completed using Gemini, with nine additional static-only exclusions. The developer approved four AI-assisted judgments. See docs/evaluation.md and local evaluation/data/report.md. No PR tests ran on external code. Controlled PR creation and GitHub Actions verification remain blocked on publication approval. Version 0.1.1 fixes multiline evidence handling after the pilot. Ruff passed and pytest with application coverage passed 22 tests with two opt-in skips, 88.66% statement coverage. No historical review was reclassified.
+
+## Live verification update
+
+Owner-approved public deployment to aks171105/ReviewBot. Main CI, read-only analysis and trusted publication ran on GitHub-hosted Linux. All eight initial review reports matched the PR head, recorded live Gemini output and had a corresponding COMMENT review from github-actions[bot]. Two inline comments, four human-review suggestions, one rejection and one clean PR. Repeating the trusted run on #1 preserved a single review and inline comment. See README for links. Controlled human labels remain pending. The clean refactor exposed a brittle integration test that mutated a literal threshold. The test now supplies a self-contained failing version.

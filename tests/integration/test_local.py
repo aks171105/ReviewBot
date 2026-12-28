@@ -14,7 +14,14 @@ def test_execution(tmp_path):
     src = Path("demo/pricing.py")
     assert controlled(src, tests, tmp_path / "base.xml").passed == 4
     bad = tmp_path / "bad.py"
-    bad.write_text(src.read_text().replace(">= 65", "> 65"))
+    # Exercise a known regression independently of how the baseline spells its threshold.
+    bad.write_text(
+        "def discount(age):\n"
+        "    if age < 0:\n"
+        "        raise ValueError('negative age')\n"
+        "    return 10 if age > 65 else 0\n",
+        encoding="utf8",
+    )
     failed = controlled(bad, tests, tmp_path / "head.xml")
     assert failed.failed == 1 and failed.failures[0].traceback
 
