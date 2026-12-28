@@ -27,4 +27,4 @@ The frozen manifest contains 21 candidates. Nine had no eligible sources and 12 
 |7532|INCONCLUSIVE|Real warning, but pre-existing and linked to the wrong diagnostic ID. Reviewer unsure of relevance.|
 |7585|INCORRECT|Raising the original exception requires no explicit chain.|
 
-Correct 1/4 (25%), rejected 2/4 (50%, both incorrect), inconclusive 1/4 (25%). All four were automatically rejected, so no verified precision can be estimated. Runtime errors were not established for #7524. Reproduce from local raw records with python -m evaluation.evaluate. The eight planned controlled PRs have not been published. Do not mix new version results with this baseline.
+Correct 1/4 (25%), rejected 2/4 (50%, both incorrect), inconclusive 1/4 (25%). All four were automatically rejected, so no verified precision can be estimated. Runtime errors were not established for #7524. Reproduce from local raw records with python -m evaluation.evaluate. The eight controlled PRs are linked in the README and use a newer validator. Do not mix new version results with this baseline.
