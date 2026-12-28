@@ -1,0 +1,52 @@
+name: ReviewBot analysis
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: analysis-${{ github.event.number }}
+  cancel-in-progress: true
+jobs:
+  analyze:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.base.ref == github.event.repository.default_branch && vars.REVIEWBOT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - name: Collect static evidence
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+          EXPECTED_BASE: ${{ github.event.pull_request.base.sha }}
+          PR: ${{ github.event.number }}
+        run: python -m reviewbot.main --repo "$GITHUB_REPOSITORY" --pr "$PR" --static-only
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        if: vars.REVIEWBOT_DEMO == 'true'
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          path: candidate
+          sparse-checkout: demo/pricing.py
+          sparse-checkout-cone-mode: false
+      - if: vars.REVIEWBOT_DEMO == 'true'
+        run: |
+          ulimit -t 90
+          ulimit -v 1500000
+          ulimit -f 8192
+          python -m reviewbot.controlled reports/analysis.json candidate/demo/pricing.py
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: evidence
+          path: |
+            reports/analysis.json
+            reports/*.xml
+          retention-days: 3

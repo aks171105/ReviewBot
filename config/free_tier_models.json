@@ -1,0 +1,21 @@
+{
+  "source": "https://aistudio.google.com/docs/pricing",
+  "retrieved_on": "2026-12-28",
+  "notes": "Free-tier text models suitable for structured code review. Live and media models are omitted. Paid-only models must never be called.",
+  "default": "gemini-3.5-flash-lite",
+  "free_text_models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "paid_only_models": [
+    "gemini-4-carbon",
+    "gemini-4-neon",
+    "gemini-3.1-pro-preview",
+    "gemini-3.1-pro-preview-customtools",
+    "gemini-omni-1.2-flash",
+    "gemini-nano-banana-3",
+    "gemini-nano-banana-2.1",
+    "gemini-3.1-flash-image",
+    "gemini-3.1-flash-lite-image",
+    "gemini-3-pro-image"
+  ]
+}

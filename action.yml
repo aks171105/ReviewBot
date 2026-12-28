@@ -1,0 +1,52 @@
+name: ReviewBot
+description: Review Python pull requests with independently checked evidence
+inputs:
+  repository:
+    description: ReviewBot repository
+    default: ''
+  pr:
+    description: ReviewBot pr
+    default: ''
+  model:
+    description: ReviewBot model
+    default: ''
+  threshold:
+    description: ReviewBot threshold
+    default: '75'
+  min-confidence:
+    description: ReviewBot min-confidence
+    default: '0.65'
+  max-files:
+    description: ReviewBot max-files
+    default: '10'
+  max-suggestions:
+    description: ReviewBot max-suggestions
+    default: '10'
+  dry-run:
+    description: ReviewBot dry-run
+    default: 'true'
+  analysis:
+    description: ReviewBot analysis
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        RB_REPOSITORY: ${{ inputs.repository }}
+        RB_PR: ${{ inputs.pr }}
+        RB_MODEL: ${{ inputs.model }}
+        RB_THRESHOLD: ${{ inputs.threshold }}
+        RB_MIN_CONFIDENCE: ${{ inputs.min-confidence }}
+        RB_MAX_FILES: ${{ inputs.max-files }}
+        RB_MAX_SUGGESTIONS: ${{ inputs.max-suggestions }}
+        RB_DRY_RUN: ${{ inputs.dry-run }}
+        RB_ANALYSIS: ${{ inputs.analysis }}
+      run: |
+        set -eu
+        cd "$GITHUB_ACTION_PATH"
+        env -u GEMINI_API_KEY -u GITHUB_TOKEN python -m pip install --only-binary=:all: -r requirements.txt
+        args=(--repo "$RB_REPOSITORY" --pr "$RB_PR" --threshold "$RB_THRESHOLD" --min-confidence "$RB_MIN_CONFIDENCE" --max-files "$RB_MAX_FILES" --max-suggestions "$RB_MAX_SUGGESTIONS" --model "$RB_MODEL" --output "$GITHUB_WORKSPACE/reports")
+        if [[ "$RB_DRY_RUN" == false ]]; then args+=(--publish); fi
+        if [[ -n "$RB_ANALYSIS" ]]; then args+=(--analysis "$RB_ANALYSIS"); fi
+        python -m reviewbot.main "${args[@]}"

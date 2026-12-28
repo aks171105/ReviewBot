@@ -1,0 +1,9 @@
+# Architecture
+
+* main parses CLI flags, loads local configuration, checks permission and revisions, writes redacted reports and calls publish only on request. config reads the allowlist, models defines Pydantic records, errors separates service failures and __init__ versions the format and prompt.
+* github_client handles REST reads, pagination, authentication, bounded retry and a single attempt at COMMENT submission. diff_parser maps old and new counters per hunk. paths confines temporary files. pipeline selects small Python files, compares changed sources in separate temporary roots and constructs the prompt. No PR module is imported.
+* static_analysis invokes Ruff and Bandit JSON output, visits AST nodes, locates enclosing symbols and compares diagnostics by tool, path, rule and message. The base of a rename is mapped to the new path. Failures remain explicit.
+* controlled copies the approved baseline tests with each pricing module into a separate temporary directory. pytest_runner starts the interpreter with an environment allowlist, fixed arguments and timeout. JUnit supplies counts and tracebacks. analysis_io validates bounded JSON, discards trust claims and passes only test evidence to the reviewing pipeline.
+* prompt delimits untrusted inputs and caps the combined text. providers implements the SDK and deterministic mock. llm preserves legacy prompt imports. redaction and logging_config scrub common credential forms.
+* validation rejects invalid code and evidence IDs, then applies the README gates. fingerprint normalizes title and location. publish formats comments, checks existing markers and refetches the current PR. The summary marker makes a second submission on the same SHA a no-op.
+* demo builds a temporary fixture with a deterministic provider. evaluation/sample freezes a public manifest, review checks one frozen revision and evaluate produces annotation and result files. See evaluation.md for denominators.
